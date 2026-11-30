@@ -104,8 +104,8 @@
   margin: 0;
 }
 
-/* Original gallery heading */
-#gallery .gallery-section-heading {
+/* Main Everyday Moments heading */
+#gallery > .section-inner > .gallery-section-heading {
   margin-top: 42px;
 }
 
@@ -283,517 +283,196 @@
   }
 }
 
-
-
 /* =========================================================
    ACTIVITY GALLERIES
 ========================================================= */
 
-.activity-galleries {
+#gallery .activity-galleries {
   width: 100%;
-  margin-top: 5px;
+  margin: 32px 0 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.activity-gallery {
-  padding-top: 8px;
-  margin-bottom: 5px;
+#gallery .activity-gallery {
   width: 100%;
+  margin: 0 0 32px;
+  padding: 24px 0 0;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
 }
 
-.activity-gallery-heading {
-  margin-bottom: 4px;
+#gallery .activity-gallery .gallery-section-heading {
+  width: 100%;
+  margin: 0 0 16px;
 }
 
-/* Carousel wrapper */
+#gallery .activity-gallery .gallery-section-heading h2 {
+  margin: 5px 0 8px;
+}
 
-.activity-carousel {
+#gallery .activity-gallery .gallery-section-heading > p {
+  margin: 0;
+}
+
+/* Carousel */
+
+#gallery .activity-carousel {
   position: relative;
   width: 100%;
 }
 
-/* Horizontal image track */
-
-.activity-track {
+#gallery .activity-track {
   display: flex;
+  width: 100%;
   gap: 12px;
   overflow-x: auto;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  box-sizing: border-box;
 }
 
-.activity-track::-webkit-scrollbar {
+#gallery .activity-track::-webkit-scrollbar {
   display: none;
 }
 
-/* Individual photographs */
-
-.activity-photo {
-  flex: 0 0 calc((100% - 32px) / 3);
+#gallery .activity-photo {
+  position: relative;
+  flex: 0 0 calc((100% - 24px) / 3);
   min-width: 0;
   aspect-ratio: 4 / 3;
-  position: relative;
   overflow: hidden;
   border-radius: 12px;
   background: var(--blue-pale);
   scroll-snap-align: start;
 }
 
-.activity-photo img {
+#gallery .activity-photo img {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
   object-fit: cover;
   object-position: center;
   transition: transform 0.4s ease;
 }
 
-.activity-photo:hover img {
+#gallery .activity-photo:hover img {
   transform: scale(1.05);
 }
 
-/* Navigation arrows */
+/* Carousel arrows */
 
-.carousel-arrow {
+#gallery .carousel-arrow {
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
   z-index: 3;
+  display: flex;
   width: 42px;
   height: 42px;
-  border: none;
+  align-items: center;
+  justify-content: center;
+  border: 0;
   border-radius: 50%;
   background: white;
   color: var(--blue);
   box-shadow: 0 3px 14px rgba(0, 0, 0, 0.16);
-  cursor: pointer;
   font-size: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  cursor: pointer;
+  transform: translateY(-50%);
   transition: background 0.3s ease, color 0.3s ease;
 }
 
-.carousel-arrow:hover {
+#gallery .carousel-arrow:hover {
   background: var(--blue);
   color: white;
 }
 
-.carousel-arrow.prev {
-  left: -15px;
+#gallery .carousel-arrow.prev {
+  left: -12px;
 }
 
-.carousel-arrow.next {
-  right: -15px;
+#gallery .carousel-arrow.next {
+  right: -12px;
 }
 
-.carousel-arrow:disabled {
+#gallery .carousel-arrow:disabled {
   opacity: 0.35;
   cursor: not-allowed;
   pointer-events: none;
 }
-/* =========================================================
-   TABLET
-========================================================= */
 
-@media (max-width: 1023px) {
-  .activity-photo {
-    flex-basis: calc((100% - 16px) / 2);
-  }
+/* Tablet: two images visible */
 
-  .activity-galleries {
-    margin-top: 55px;
+@media (min-width: 768px) and (max-width: 1023px) {
+  #gallery .activity-photo {
+    flex-basis: calc((100% - 12px) / 2);
   }
 }
 
-/* =========================================================
-   MOBILE
-========================================================= */
+/* Mobile: one image visible */
 
 @media (max-width: 767px) {
-  .activity-galleries {
-    margin-top: 45px;
+  #gallery > .section-inner > .gallery-section-heading {
+    margin-top: 30px;
   }
 
-  .activity-gallery {
-    margin-bottom: 45px;
+  #gallery .activity-galleries {
+    margin-top: 28px;
   }
 
-  .activity-gallery-heading {
-    margin-bottom: 16px;
+  #gallery .activity-gallery {
+    margin-bottom: 28px;
+    padding-top: 20px;
   }
 
-  .activity-track {
-    gap: 10px;
+  #gallery .activity-gallery .gallery-section-heading {
+    margin-bottom: 14px;
   }
 
-  .activity-photo {
-    flex-basis: 82%;
+  #gallery .activity-track {
+    gap: 0;
+  }
+
+  #gallery .activity-photo {
+    flex: 0 0 100%;
     border-radius: 10px;
   }
 
-  .carousel-arrow {
+  #gallery .carousel-arrow {
     width: 34px;
     height: 34px;
     font-size: 15px;
   }
 
-  .carousel-arrow.prev {
-    left: -8px;
+  #gallery .carousel-arrow.prev {
+    left: 8px;
   }
 
-  .carousel-arrow.next {
-    right: -8px;
+  #gallery .carousel-arrow.next {
+    right: 8px;
   }
 
-  #gallery .gallery-section-heading {
-    margin-top: 30px;
-  }
-
-  .gallery-section-heading {
-    margin-bottom: 18px;
-  }
-
-  .activity-galleries {
-    margin-top: 50px;
-  }
-
-  .activity-gallery {
-    padding-top: 26px;
-    margin-bottom: 38px;
+  .gallery-caption {
+    margin-top: 16px;
   }
 }
 
-/* =========================================================
-   SMALL MOBILE
-========================================================= */
-
-@media (max-width: 399px) {
-  .activity-photo {
-    flex-basis: 88%;
-  }
-
-  .activity-gallery-heading h2 {
-    font-size: 21px;
-  }
-
-  .activity-gallery {
-    margin-bottom: 38px;
-  }
-}
-
-/* =========================================================
-   LARGE DESKTOP
-========================================================= */
+/* Large desktop: four images visible */
 
 @media (min-width: 1440px) {
-  .activity-galleries {
-    margin-top: 85px;
-  }
-
-  .activity-gallery {
-    margin-bottom: 80px;
-  }
-
-  .activity-track {
+  #gallery .activity-track {
     gap: 20px;
   }
 
-  .activity-photo {
+  #gallery .activity-photo {
     flex-basis: calc((100% - 60px) / 4);
     border-radius: 16px;
   }
 }
 
 
-/* Full HD (1920px+) */
-@media (min-width: 1920px) {
-
-  /* Existing gallery */
-  .gallery-grid {
-    max-width: min(100%, 1800px);
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(16px, 1.8vw, 28px);
-    padding: 0 clamp(32px, 4vw, 64px);
-    margin-top: 40px;
-  }
-
-  .gallery-item {
-    border-radius: clamp(12px, 0.9vw, 18px);
-  }
-
-  .gallery-overlay {
-    padding: clamp(24px, 2.2vw, 36px) clamp(16px, 1.8vw, 24px) clamp(12px, 1.4vw, 18px);
-  }
-
-  .gallery-overlay h3 {
-    font-size: clamp(17px, 1.2vw, 22px);
-  }
-
-  .gallery-overlay p {
-    font-size: clamp(13px, 1vw, 16px);
-  }
-
-  /* Activity galleries */
-  .activity-galleries {
-    margin-top: 90px;
-  }
-
-  .activity-gallery {
-    margin-bottom: 85px;
-  }
-
-  .activity-gallery-heading {
-    margin-bottom: 28px;
-  }
-
-  .activity-gallery-heading h2 {
-    font-size: clamp(30px, 1.8vw, 40px);
-  }
-
-  .activity-gallery-heading > p:last-child {
-    font-size: clamp(15px, 0.9vw, 18px);
-  }
-
-  .activity-track {
-    gap: clamp(20px, 1.5vw, 30px);
-  }
-
-  .activity-photo {
-    flex-basis: calc((100% - 90px) / 4);
-    border-radius: clamp(14px, 0.8vw, 20px);
-  }
-
-  .carousel-arrow {
-    width: clamp(44px, 2.5vw, 54px);
-    height: clamp(44px, 2.5vw, 54px);
-    font-size: 20px;
-  }
-
-  .carousel-arrow.prev {
-    left: -18px;
-  }
-
-  .carousel-arrow.next {
-    right: -18px;
-  }
-}
-
-
-/* 4K/TV Screens (2560px+) */
-@media (min-width: 2560px) {
-
-  /* Existing gallery */
-  .gallery-grid {
-    max-width: min(100%, 2000px);
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: clamp(20px, 2vw, 36px);
-    padding: 0 clamp(40px, 5vw, 80px);
-    margin-top: 48px;
-  }
-
-  .gallery-item {
-    border-radius: 20px;
-    min-height: 280px;
-  }
-
-  .gallery-overlay {
-    padding: 32px 24px 20px;
-  }
-
-  .gallery-overlay h3 {
-    font-size: 24px;
-  }
-
-  .gallery-overlay p {
-    font-size: 17px;
-  }
-
-  .gallery-caption {
-    font-size: 16px;
-    margin-top: 28px;
-  }
-
-  /* Activity galleries */
-  .activity-galleries {
-    margin-top: 110px;
-  }
-
-  .activity-gallery {
-    margin-bottom: 100px;
-  }
-
-  .activity-gallery-heading {
-    margin-bottom: 35px;
-  }
-
-  .activity-gallery-heading h2 {
-    font-size: clamp(38px, 1.6vw, 46px);
-  }
-
-  .activity-gallery-heading > p:last-child {
-    font-size: 19px;
-  }
-
-  .activity-track {
-    gap: clamp(24px, 1.5vw, 38px);
-  }
-
-  .activity-photo {
-    flex-basis: calc((100% - 114px) / 4);
-    border-radius: 22px;
-  }
-
-  .carousel-arrow {
-    width: 58px;
-    height: 58px;
-    font-size: 23px;
-  }
-
-  .carousel-arrow.prev {
-    left: -22px;
-  }
-
-  .carousel-arrow.next {
-    right: -22px;
-  }
-}
-
-
-
-/* =========================================================
-   ACTIVITY GALLERIES - WIDTH ALIGNMENT
-========================================================= */
-
-#gallery .activity-galleries {
-  width: 100%;
-  max-width: none;
-  margin-left: 0;
-  margin-right: 0;
-  box-sizing: border-box;
-}
-
-#gallery .activity-gallery {
-  width: 100%;
-  max-width: none;
-  box-sizing: border-box;
-}
-
-#gallery .activity-carousel {
-  width: 100%;
-  max-width: none;
-  box-sizing: border-box;
-}
-
-#gallery .activity-track {
-  width: 100%;
-  box-sizing: border-box;
-}
-
-
-/* =========================================================
-   ACTIVITY GALLERY - REMOVE UNUSED HORIZONTAL SPACE
-========================================================= */
-
-#gallery .activity-track {
-  display: flex;
-  width: 100%;
-  gap: 12px;
-  align-items: stretch;
-}
-
-#gallery .activity-photo {
-  flex-grow: 1;
-  flex-shrink: 0;
-  min-width: 0;
-}
-
-/* Large desktop */
-@media (min-width: 1440px) {
-  #gallery .activity-track {
-    gap: 20px;
-  }
-
-  #gallery .activity-photo {
-    flex-basis: calc((100% - 60px) / 4);
-  }
-}
-
-/* Full HD */
-@media (min-width: 1920px) {
-  #gallery .activity-track {
-    gap: clamp(20px, 1.5vw, 30px);
-  }
-}
-
-/* 4K screens */
-@media (min-width: 2560px) {
-  #gallery .activity-track {
-    gap: clamp(24px, 1.5vw, 38px);
-  }
-}
-
-/* Mobile: preserve the horizontal carousel */
-@media (max-width: 767px) {
-  #gallery .activity-photo {
-    flex-grow: 0;
-    flex-basis: 82%;
-  }
-}
-
-@media (max-width: 399px) {
-  #gallery .activity-photo {
-    flex-basis: 88%;
-  }
-}
-
-
-/* =========================================================
-   MOBILE AND SMALL TABLETS: ONE ACTIVITY IMAGE
-========================================================= */
-
-@media (max-width: 767px) {
-  #gallery .activity-track {
-    gap: 0;
-  }
-
-  #gallery .activity-photo {
-    flex: 0 0 100% !important;
-    width: 100%;
-    max-width: 100%;
-    min-width: 100%;
-  }
-}
-
-/* =========================================================
-   ACTIVITY GALLERIES - MATCH MAIN GALLERY SIDE ALIGNMENT
-========================================================= */
-
-#gallery .activity-galleries {
-  width: calc(100% + 0px);
-  max-width: none;
-  margin-left: 0;
-  margin-right: 0;
-  padding-left: 0;
-  padding-right: 0;
-  box-sizing: border-box;
-}
-
-#gallery .activity-gallery {
-  width: 100%;
-  padding-left: 0;
-  padding-right: 0;
-  box-sizing: border-box;
-}
-
-#gallery .activity-carousel,
-#gallery .activity-track {
-  width: 100%;
-  max-width: none;
-  box-sizing: border-box;
-}
 
 
 /* =========================================================
